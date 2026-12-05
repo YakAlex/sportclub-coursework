@@ -53,7 +53,8 @@ public sealed class DashboardService(SportClubDb db, IClock clock) : ServiceBase
             ClassesToday = todayClasses.Count,
             BookingsToday = todayClasses.Sum(s => s.Booked),
             RevenueMonth = ctx.Payments.Where(p => p.PaymentDate >= monthStart.Start() && p.PaymentDate < dayEnd).Sum(p => p.Amount),
-            DebtTotal = ctx.MembershipBalances.Where(m => m.Debt > 0).Sum(m => m.Debt),
+            DebtTotal = ctx.Memberships.Where(ms => ms.Status == MembershipStatus.Active)
+                .Select(ms => ms.Price - ms.Payments.Sum(p => p.Amount)).Where(d => d > 0).Sum(),
             ExpiringWeek = ctx.Memberships.Count(ms => ms.Status == MembershipStatus.Active && ms.EndDate >= today && ms.EndDate <= weekEnd),
             Today = todayClasses.Select(s => new TodayClass(s.StartTime, s.EndTime, s.Activity, s.Trainer, s.Hall, s.Booked, s.MaxParticipants)).ToList(),
             RevenueByMonth = months,

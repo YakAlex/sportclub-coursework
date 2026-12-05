@@ -266,7 +266,7 @@ OUTER APPLY (SELECT SUM(DATEDIFF(DAY, StartDate, EndDate) + 1) AS FreezeDays,
              FROM dbo.MembershipFreezes WHERE MembershipId = m.MembershipId) f
 OUTER APPLY (SELECT COUNT(*) AS Visits
              FROM dbo.Bookings b JOIN dbo.Schedule s ON s.ScheduleId = b.ScheduleId
-             WHERE b.MemberId = m.MemberId AND b.Status = 'Attended'
+             WHERE b.MemberId = m.MemberId AND b.Status <> 'Cancelled'   -- як у ліміті тригера 50013
                AND CAST(s.StartTime AS DATE) BETWEEN m.StartDate AND m.EndDate) v;
 GO
 

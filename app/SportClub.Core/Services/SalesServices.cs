@@ -13,7 +13,8 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
     {
         using var ctx = Db.Create();
         return BuildQuery(ctx, f).ToList().Select(x => new MembershipRow(
-            x.Id, x.Member, x.Phone, x.Type, x.StartDate, x.EndDate, x.Price, x.Paid, x.Price - x.Paid,
+            x.Id, x.Member, x.Phone, x.Type, x.StartDate, x.EndDate, x.Price, x.Paid,
+            x.State == (int)MembershipState.Cancelled ? 0 : x.Price - x.Paid,   // за скасованим абонементом боргу немає
             x.VisitsLimit is null ? $"{x.Visits} / ∞" : $"{x.Visits} / {x.VisitsLimit}", x.FreezeDays, ((MembershipState)x.State).Ua())).ToList();
     }
 
@@ -54,7 +55,7 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
                 Price = ms.Price,
                 Paid = ms.Payments.Sum(p => p.Amount),
                 VisitsLimit = ms.Type.VisitsLimit,
-                Visits = ctx.Bookings.Count(b => b.MemberId == ms.MemberId && b.Status == BookingStatus.Attended
+                Visits = ctx.Bookings.Count(b => b.MemberId == ms.MemberId && b.Status != BookingStatus.Cancelled
                                                  && DateOnly.FromDateTime(b.Schedule.StartTime) >= ms.StartDate
                                                  && DateOnly.FromDateTime(b.Schedule.StartTime) <= ms.EndDate),
                 FreezeDays = ms.Freezes.Sum(fz => EF.Functions.DateDiffDay(fz.StartDate, fz.EndDate) + 1),
@@ -109,7 +110,7 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
     public int Create(Membership m)
     {
         using var ctx = Db.Create();
-        Validate(ctx, m, isNew: true);
+        Validate(ctx, m, isNew: true, old: null);
         m.MembershipId = 0;
         m.CreatedAt = Clock.Now;
         ctx.Memberships.Add(m);
@@ -121,7 +122,7 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
     {
         using var ctx = Db.Create();
         var e = ctx.Memberships.Find(m.MembershipId) ?? throw new BusinessRuleException("Абонемент не знайдено.");
-        Validate(ctx, m, isNew: false);
+        Validate(ctx, m, isNew: false, old: e);
         m.CreatedAt = e.CreatedAt;
         ctx.Entry(e).CurrentValues.SetValues(m);
         Save(ctx);
@@ -135,7 +136,7 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
                "Замість видалення змініть статус абонемента на «Скасований».";
     });
 
-    private void Validate(SportClubContext ctx, Membership m, bool isNew)
+    private void Validate(SportClubContext ctx, Membership m, bool isNew, Membership? old)
     {
         var today = Clock.Today;
         var c = new Check();
@@ -159,7 +160,33 @@ public sealed class MembershipService(SportClubDb db, IClock clock) : ServiceBas
             if (overlap is not null)
                 c.Add(nameof(m.StartDate), $"Період перетинається з абонементом «{overlap.Name}» ({overlap.StartDate:dd.MM.yyyy}–{overlap.EndDate:dd.MM.yyyy}).");
         }
+        if (!c.HasErrors && old is not null) ValidateChange(ctx, m, old, c);
         c.ThrowIfAny();
+    }
+
+    /// <summary>Зміна наявного абонемента не повинна ламати пов'язані оплати, заморожування й записи на заняття.</summary>
+    private void ValidateChange(SportClubContext ctx, Membership m, Membership old, Check c)
+    {
+        if (m.MemberId != old.MemberId)
+        {
+            c.Add(nameof(m.MemberId), "Клієнта в оформленому абонементі змінювати не можна.");
+            return;
+        }
+        var paid = ctx.Payments.Where(p => p.MembershipId == m.MembershipId).Sum(p => (decimal?)p.Amount) ?? 0m;
+        if (m.Price < paid) c.Add(nameof(m.Price), $"Ціна не може бути меншою за вже сплачену суму ({paid:N2} грн).");
+        if (ctx.MembershipFreezes.Any(f => f.MembershipId == m.MembershipId && (f.StartDate < m.StartDate || f.EndDate > m.EndDate)))
+            c.Add(nameof(m.EndDate), "Період абонемента має охоплювати всі його заморожування.");
+        // Майбутні записи на заняття, які після зміни залишаться без абонемента
+        var now = Clock.Now;
+        var from = old.StartDate.Start(); var to = old.EndDate.NextDay();
+        var newFrom = m.StartDate.Start(); var newTo = m.EndDate.NextDay();
+        var cancelled = m.Status == MembershipStatus.Cancelled;
+        var orphaned = ctx.Bookings.Count(b => b.MemberId == m.MemberId && b.Status != BookingStatus.Cancelled
+                                               && b.Schedule.StartTime >= now && b.Schedule.StartTime >= from && b.Schedule.StartTime < to
+                                               && (cancelled || b.Schedule.StartTime < newFrom || b.Schedule.StartTime >= newTo));
+        if (orphaned > 0)
+            c.Add(cancelled ? nameof(m.Status) : nameof(m.EndDate),
+                  $"У клієнта {orphaned} майбутній(іх) запис(ів) на заняття, які залишаться без абонемента — спершу скасуйте їх.");
     }
 }
 
@@ -234,6 +261,8 @@ public sealed class FreezeService(SportClubDb db, IClock clock) : ServiceBase(db
         var e = ctx.MembershipFreezes.Find(id) ?? throw new BusinessRuleException("Заморожування не знайдено.");
         if (e.EndDate < Clock.Today)
             throw new BusinessRuleException("Заморожування, яке вже завершилося, видалити не можна — це історія абонемента.");
+        if (e.StartDate <= Clock.Today)
+            throw new BusinessRuleException("Заморожування вже триває — щоб завершити його раніше, змініть дату закінчення (абонемент скоротиться лише на невикористані дні).");
         var ms = ctx.Memberships.Find(e.MembershipId)!;
         ms.EndDate = ms.EndDate.AddDays(-(e.EndDate.DayNumber - e.StartDate.DayNumber + 1));
         ctx.MembershipFreezes.Remove(e);
@@ -250,8 +279,12 @@ public sealed class FreezeService(SportClubDb db, IClock clock) : ServiceBase(db
         var days = f.EndDate.DayNumber - f.StartDate.DayNumber + 1;
         if (f.EndDate < f.StartDate) c.Add(nameof(f.EndDate), "Дата закінчення не може бути раніше за дату початку.");
         else if (days > MaxDays) c.Add(nameof(f.EndDate), $"Одне заморожування — не довше за {MaxDays} днів (зараз {days}).");
-        if ((isNew || oldEntity!.StartDate != f.StartDate) && f.StartDate < today)
+        if (oldEntity is not null && oldEntity.EndDate < today)
+            c.Add(nameof(f.EndDate), "Заморожування вже завершилося — змінювати його не можна (це історія абонемента).");
+        else if ((isNew || oldEntity!.StartDate != f.StartDate) && f.StartDate < today)
             c.Add(nameof(f.StartDate), "Заморозити абонемент можна лише з сьогоднішньої дати або на майбутнє.");
+        else if (!isNew && f.EndDate != oldEntity!.EndDate && f.EndDate < today.AddDays(-1))
+            c.Add(nameof(f.EndDate), "Завершити заморожування можна не раніше ніж учорашнім днем.");
         c.MaxLength(nameof(f.Reason), f.Reason, 200, "Причина");
         if (!c.HasErrors && ms is not null)
         {

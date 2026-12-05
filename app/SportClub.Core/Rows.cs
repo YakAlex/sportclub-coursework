@@ -118,7 +118,7 @@ public sealed record MembershipRow(
     [property: DisplayName("Ціна, грн")] decimal Price,
     [property: DisplayName("Сплачено, грн")] decimal Paid,
     [property: DisplayName("Борг, грн")] decimal Debt,
-    [property: DisplayName("Відвідування")] string Visits,
+    [property: DisplayName("Використано занять")] string Visits,
     [property: DisplayName("Заморожено, днів")] int FreezeDays,
     [property: DisplayName("Стан")] string State);
 

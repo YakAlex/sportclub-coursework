@@ -185,7 +185,7 @@ public sealed class ReportService(SportClubDb db, IClock clock) : ServiceBase(db
         [property: DisplayName("Клієнт")] string Member, [property: DisplayName("Телефон")] string Phone,
         [property: DisplayName("E-mail")] string? Email, [property: DisplayName("Тип абонемента")] string Type,
         [property: DisplayName("Закінчується")] DateOnly EndDate, [property: DisplayName("Залишилось днів")] int DaysLeft,
-        [property: DisplayName("Відвідувань")] string Visits, [property: DisplayName("Продовжено")] string Renewed);
+        [property: DisplayName("Використано занять")] string Visits, [property: DisplayName("Продовжено")] string Renewed);
 
     private (DataTable, string, string?) Expiring(SportClubContext ctx, ReportArgs a)
     {
@@ -196,7 +196,7 @@ public sealed class ReportService(SportClubDb db, IClock clock) : ServiceBase(db
             .Select(ms => new
             {
                 ms.Member.LastName, ms.Member.FirstName, ms.Member.Phone, ms.Member.Email, Type = ms.Type.Name, ms.EndDate, ms.Type.VisitsLimit,
-                Visits = ctx.Bookings.Count(b => b.MemberId == ms.MemberId && b.Status == BookingStatus.Attended
+                Visits = ctx.Bookings.Count(b => b.MemberId == ms.MemberId && b.Status != BookingStatus.Cancelled
                                                  && DateOnly.FromDateTime(b.Schedule.StartTime) >= ms.StartDate
                                                  && DateOnly.FromDateTime(b.Schedule.StartTime) <= ms.EndDate),
                 Renewed = ctx.Memberships.Any(x => x.MemberId == ms.MemberId && x.Status == MembershipStatus.Active && x.StartDate > ms.EndDate),

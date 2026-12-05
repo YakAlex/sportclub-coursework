@@ -226,6 +226,8 @@ public sealed class BookingService(SportClubDb db, IClock clock) : ServiceBase(d
             c.Add(nameof(b.ScheduleId), "Записатися можна лише на заняття, яке ще не розпочалося.");
         if (b.Status is BookingStatus.Attended or BookingStatus.NoShow && !started)
             c.Add(nameof(b.Status), "Відмітити відвідування можна лише після початку заняття.");
+        if (old is not null && old.Status != BookingStatus.Cancelled && b.Status == BookingStatus.Cancelled && started)
+            c.Add(nameof(b.Status), "Заняття вже розпочалося — скасувати запис не можна. Якщо клієнт не прийшов, позначте «Не прийшов».");
         if (old is not null && old.Status == BookingStatus.Cancelled && b.Status != BookingStatus.Cancelled && started)
             c.Add(nameof(b.Status), "Скасований запис на заняття, що вже відбулося, відновити не можна.");
 

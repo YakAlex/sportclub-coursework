@@ -53,9 +53,45 @@ public sealed class OperationsTests(DbFixture f)
 
         ms.Status = MembershipStatus.Cancelled;
         S.Memberships.Update(ms);
-        Assert.Contains(S.Memberships.Search(new MembershipFilter { Member = "Операційний", State = MembershipState.Cancelled }), r => r.Id == id);
+        Assert.Contains(S.Memberships.Search(new MembershipFilter { Member = "Операційний", State = MembershipState.Cancelled }), r => r.Id == id && r.Debt == 0);
         S.Memberships.Delete(id);
         Assert.Null(S.Memberships.Get(id));
+    }
+
+    [Fact]
+    public void Membership_Edit_KeepsLinkedDataConsistent()
+    {
+        var m = NewMember();
+        var id = NewMembership(m);   // місячний, 1400 грн
+        S.Payments.Create(new Payment { MembershipId = id, Amount = 1000, PaymentDate = DbFixture.Now, Method = PaymentMethod.Cash });
+        S.Bookings.Create(new Booking { MemberId = m, ScheduleId = FreeClass(Today.AddDays(6), m) });
+
+        var ms = S.Memberships.Get(id)!;
+        ms.MemberId = NewMember();
+        Assert.True(Assert.Throws<ValidationException>(() => S.Memberships.Update(ms)).Errors.ContainsKey(nameof(Membership.MemberId)));
+
+        ms = S.Memberships.Get(id)!;
+        ms.Price = 900;   // менше, ніж уже сплачено
+        Assert.Contains("сплачену суму", Assert.Throws<ValidationException>(() => S.Memberships.Update(ms)).Errors[nameof(Membership.Price)]);
+
+        ms = S.Memberships.Get(id)!;
+        ms.EndDate = Today.AddDays(3);   // запис на заняття через 6 днів залишився б без абонемента
+        Assert.Contains("скасуйте", Assert.Throws<ValidationException>(() => S.Memberships.Update(ms)).Errors[nameof(Membership.EndDate)]);
+
+        ms = S.Memberships.Get(id)!;
+        ms.Status = MembershipStatus.Cancelled;
+        Assert.True(Assert.Throws<ValidationException>(() => S.Memberships.Update(ms)).Errors.ContainsKey(nameof(Membership.Status)));
+    }
+
+    [Fact]
+    public void Membership_UsedVisits_CountActiveBookings()
+    {
+        var m = NewMember();
+        var id = NewMembership(m, 1);   // пробний тиждень: 3 відвідування
+        S.Bookings.Create(new Booking { MemberId = m, ScheduleId = FreeClass(Today.AddDays(2), m) });
+        S.Bookings.Create(new Booking { MemberId = m, ScheduleId = FreeClass(Today.AddDays(3), m) });
+        var row = S.Memberships.Search(new MembershipFilter { Member = "Операційний" }).Single(r => r.Id == id);
+        Assert.Equal("2 / 3", row.Visits);   // так само рахує ліміт у тригері 50013
     }
 
     [Fact]
@@ -120,6 +156,21 @@ public sealed class OperationsTests(DbFixture f)
 
         S.Freezes.Delete(id);
         Assert.Equal(end, S.Memberships.Get(ms)!.EndDate);
+    }
+
+    [Fact]
+    public void Freeze_InProgress_IsShortenedNotDeleted()
+    {
+        var ms = NewMembership(NewMember(), 5);
+        var end = S.Memberships.Get(ms)!.EndDate;
+        var id = S.Freezes.Create(new MembershipFreeze { MembershipId = ms, StartDate = Today, EndDate = Today.AddDays(9) });   // уже триває
+        var ex = Assert.Throws<BusinessRuleException>(() => S.Freezes.Delete(id));
+        Assert.Contains("змініть дату закінчення", ex.Message);
+
+        var fr = S.Freezes.Get(id)!;
+        fr.EndDate = Today;   // клієнт повертається завтра
+        S.Freezes.Update(fr);
+        Assert.Equal(end.AddDays(1), S.Memberships.Get(ms)!.EndDate);   // зараховано лише використаний 1 день
     }
 
     [Fact]
@@ -243,6 +294,16 @@ public sealed class OperationsTests(DbFixture f)
         for (var i = 1; i <= 3; i++) S.Bookings.Create(new Booking { MemberId = m, ScheduleId = FreeClass(Today.AddDays(i), m) });
         var ex = Assert.Throws<ValidationException>(() => S.Bookings.Create(new Booking { MemberId = m, ScheduleId = FreeClass(Today.AddDays(5), m) }));
         Assert.Contains("ліміт відвідувань", ex.Errors[nameof(Booking.MemberId)]);
+    }
+
+    [Fact]
+    public void Booking_CancelAfterStart_IsRejected()
+    {
+        var past = f.Scalar<int>("SELECT TOP 1 BookingId FROM Bookings b JOIN Schedule s ON s.ScheduleId = b.ScheduleId WHERE s.StartTime < '2026-12-01' AND b.Status = 'Attended'");
+        var ex = Assert.Throws<ValidationException>(() => S.Bookings.SetStatus(past, BookingStatus.Cancelled));
+        Assert.Contains("Не прийшов", ex.Errors[nameof(Booking.Status)]);
+        S.Bookings.SetStatus(past, BookingStatus.NoShow);   // виправлення відмітки дозволене
+        S.Bookings.SetStatus(past, BookingStatus.Attended);
     }
 
     [Fact]

@@ -149,6 +149,8 @@ public sealed class ReportTests(DbFixture f)
         Assert.Equal(f.Scalar<int>("SELECT COUNT(*) FROM Schedule WHERE CAST(StartTime AS DATE) = '2026-12-05'"), d.ClassesToday);
         Assert.Equal(6, d.RevenueByMonth.Count);
         Assert.True(d.ActiveMemberships > 0);
+        // Сума боргів на головній збігається зі звітом «Боржники» (скасовані абонементи не враховуються)
+        Assert.Equal(Sum(Run("debts", ("minDebt", 0.01m)).Table, "Борг, грн"), d.DebtTotal);
     }
 
     /// <summary>Модель EF (Fluent API) відповідає фізичній схемі: кожен стовпець і таблиця існують у БД.</summary>
