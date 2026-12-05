@@ -23,11 +23,11 @@ internal sealed class ScreenshotRunner(MainForm main, SportClubServices s, strin
     public void Run()
     {
         Directory.CreateDirectory(dir);
-        foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
+        foreach (var f in Directory.GetFiles(dir).Where(f => f.EndsWith(".png") || f.EndsWith(".sql") || f.EndsWith(".csv"))) File.Delete(f);
         Dialogs.Interceptor = OnDialog;
         main.TopMost = true;
         main.WindowState = FormWindowState.Normal;
-        main.Size = new Size(1480, 840);
+        main.Size = new Size(1600, 840);
         main.Location = new Point(20, 20);
         try { Steps(); }
         catch (Exception ex) { _index.AppendLine("ПОМИЛКА: " + ex); }
@@ -135,6 +135,11 @@ internal sealed class ScreenshotRunner(MainForm main, SportClubServices s, strin
             reports.Select(r.Key);
             reports.Execute();
             Shot(main, "report_" + r.Key, r.Title);
+            if (reports.Result is { } res)
+            {
+                File.WriteAllText(Path.Combine(dir, $"sql_{r.Key}.sql"), res.Sql, Encoding.UTF8);
+                File.WriteAllText(Path.Combine(dir, $"report_{r.Key}.csv"), ReportsPage.ToCsv(res.Table), new UTF8Encoding(true));
+            }
             if (r.Key is "debts" or "revenue" or "inactive")
             {
                 using var sql = reports.CreateSqlForm();

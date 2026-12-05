@@ -95,12 +95,25 @@ public static class Theme
         }
         else if (total > available && available > 200)
         {
-            // Не вміщується: числа й дати зберігають ширину, текстові стовпці стискаються пропорційно.
-            foreach (DataGridViewColumn c in g.Columns)
+            var visible = g.Columns.Cast<DataGridViewColumn>().Where(c => c.Visible).ToList();
+            int MinWidth(DataGridViewColumn c)
             {
-                if (!c.Visible) continue;
                 var t = c.ValueType is { } vt ? Nullable.GetUnderlyingType(vt) ?? vt : typeof(string);
-                c.MinimumWidth = t == typeof(string) && c.Width > 130 ? 110 : c.Width;
+                return t == typeof(string) && c.Width > 130 ? 110 : c.Width;
+            }
+            if (visible.Sum(MinWidth) > available)
+            {
+                // Широкі зведені таблиці: текстові стовпці лишаються, числові звужуються в однаковій пропорції.
+                bool IsText(DataGridViewColumn c) => (c.ValueType is { } vt ? Nullable.GetUnderlyingType(vt) ?? vt : typeof(string)) == typeof(string);
+                var textW = visible.Where(IsText).Sum(c => c.Width);
+                var k = Math.Max(0.3, (double)(available - textW) / Math.Max(1, total - textW));
+                foreach (var c in visible.Where(c => !IsText(c))) c.Width = Math.Max(40, (int)(c.Width * k));
+                return;
+            }
+            // Не вміщується: числа й дати зберігають ширину, текстові стовпці стискаються пропорційно.
+            foreach (var c in visible)
+            {
+                c.MinimumWidth = MinWidth(c);
                 c.FillWeight = Math.Max(1, c.Width);
                 c.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             }

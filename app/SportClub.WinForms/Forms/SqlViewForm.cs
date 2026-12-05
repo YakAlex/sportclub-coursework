@@ -23,7 +23,7 @@ public sealed class SqlViewForm : Form
         };
         var box = new TextBox
         {
-            Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false,
+            Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, WordWrap = true,
             Font = Theme.Mono, BackColor = Color.FromArgb(250, 251, 253), Text = sql.Replace("\r\n", "\n").Replace("\n", Environment.NewLine),
         };
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Padding = new Padding(0, 8, 0, 0) };
