@@ -1,0 +1,45 @@
+﻿01_dashboard.png	Головна сторінка (дашборд)
+02_members.png	Сторінка «Клієнти»
+03_member_form.png	Форма редагування клієнта
+04_member_validation_ui.png	Валідація на рівні інтерфейсу
+05_member_validation_service.png	Валідація на рівні сервісу (вік < 14 років)
+06_members_search.png	Розширений пошук клієнтів (стать, вік, наявність абонемента)
+07_memberships.png	Сторінка «Абонементи»
+08_membership_form.png	Продаж абонемента (ціна і дата закінчення підставляються з тарифу)
+09_membership_validation.png	Помилки у формі продажу абонемента
+10_memberships_search.png	Пошук: активні абонементи з боргом
+11_payments.png	Сторінка «Оплати»
+12_payment_form.png	Прийняття оплати (показано залишок боргу)
+13_payment_overpay.png	Відмова: сума перевищує залишок
+14_freezes.png	Сторінка «Заморожування»
+15_freeze_invalid.png	Відмова: заморожування довше 30 днів
+16_schedule.png	Сторінка «Розклад занять»
+17_schedule_form.png	Форма заняття в розкладі
+18_schedule_conflict.png	Відмова: тренер і зал уже зайняті в цей час
+19_schedule_search.png	Пошук занять з вільними місцями на два тижні
+20_bookings.png	Сторінка «Бронювання та відвідування»
+21_booking_no_membership.png	Відмова в записі: абонемент клієнта не дає права на відвідування
+22_trainers.png	Довідник «Тренери» зі статистикою
+23_trainer_validation.png	Помилки у формі тренера
+24_halls.png	Довідник «Зали»
+25_hall_form.png	Форма залу
+26_hall_delete_confirm.png	Підтвердження видалення
+27_hall_delete_fk.png	Відмова у видаленні: на зал посилаються заняття (FK)
+28_activities.png	Довідник «Види занять»
+29_activity_duplicate.png	Відмова: дубль назви (унікальний індекс)
+30_types.png	Довідник «Типи абонементів»
+31_type_validation.png	Помилки у формі типу абонемента
+32_report_schedule.png	1. Розклад занять з деталями
+33_report_fill.png	2. Заповненість занять (топ-N)
+34_report_revenue.png	3. Зведена таблиця: дохід за місяцями × тип абонемента
+35_sql_revenue.png	SQL-запит: 3. Зведена таблиця: дохід за місяцями × тип абонемента
+36_report_expiring.png	4. Абонементи, що спливають
+37_report_debts.png	5. Боржники (GROUP BY + HAVING)
+38_sql_debts.png	SQL-запит: 5. Боржники (GROUP BY + HAVING)
+39_report_trainers.png	6. Рейтинг тренерів
+40_report_attendance.png	7. Відвідуваність за видами занять і рівнями
+41_report_inactive.png	8. Клієнти без жодного запису за період
+42_sql_inactive.png	SQL-запит: 8. Клієнти без жодного запису за період
+43_report_halls.png	9. Зведена таблиця: завантаженість залів за днями тижня
+44_report_demography.png	10. Клієнти за віковими групами і статтю
+45_hotkeys.png	Довідка: гарячі клавіші
