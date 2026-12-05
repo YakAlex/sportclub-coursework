@@ -1,0 +1,445 @@
+{
+ "tables": [
+  {
+   "name": "MembershipTypes",
+   "col": 0,
+   "row": 0,
+   "fields": [
+    [
+     "TypeId",
+     "INT",
+     "PK"
+    ],
+    [
+     "Name",
+     "NVARCHAR(60)",
+     "UQ"
+    ],
+    [
+     "DurationDays",
+     "INT",
+     ""
+    ],
+    [
+     "VisitsLimit",
+     "INT NULL",
+     ""
+    ],
+    [
+     "Price",
+     "DECIMAL(9,2)",
+     ""
+    ],
+    [
+     "IsActive",
+     "BIT",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Memberships",
+   "col": 1,
+   "row": 0,
+   "fields": [
+    [
+     "MembershipId",
+     "INT",
+     "PK"
+    ],
+    [
+     "MemberId",
+     "INT",
+     "FK"
+    ],
+    [
+     "TypeId",
+     "INT",
+     "FK"
+    ],
+    [
+     "StartDate",
+     "DATE",
+     ""
+    ],
+    [
+     "EndDate",
+     "DATE",
+     ""
+    ],
+    [
+     "Price",
+     "DECIMAL(9,2)",
+     ""
+    ],
+    [
+     "Status",
+     "VARCHAR(10)",
+     ""
+    ],
+    [
+     "CreatedAt",
+     "DATETIME2(0)",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Payments",
+   "col": 2,
+   "row": 0,
+   "fields": [
+    [
+     "PaymentId",
+     "INT",
+     "PK"
+    ],
+    [
+     "MembershipId",
+     "INT",
+     "FK"
+    ],
+    [
+     "Amount",
+     "DECIMAL(9,2)",
+     ""
+    ],
+    [
+     "PaymentDate",
+     "DATETIME2(0)",
+     ""
+    ],
+    [
+     "Method",
+     "VARCHAR(10)",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Members",
+   "col": 0,
+   "row": 1,
+   "fields": [
+    [
+     "MemberId",
+     "INT",
+     "PK"
+    ],
+    [
+     "LastName",
+     "NVARCHAR(50)",
+     ""
+    ],
+    [
+     "FirstName",
+     "NVARCHAR(50)",
+     ""
+    ],
+    [
+     "MiddleName",
+     "NVARCHAR(50) NULL",
+     ""
+    ],
+    [
+     "BirthDate",
+     "DATE",
+     ""
+    ],
+    [
+     "Gender",
+     "CHAR(1)",
+     ""
+    ],
+    [
+     "Phone",
+     "VARCHAR(13)",
+     "UQ"
+    ],
+    [
+     "Email",
+     "VARCHAR(100) NULL",
+     "UQ"
+    ],
+    [
+     "RegistrationDate",
+     "DATE",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "MembershipFreezes",
+   "col": 2,
+   "row": 1,
+   "fields": [
+    [
+     "FreezeId",
+     "INT",
+     "PK"
+    ],
+    [
+     "MembershipId",
+     "INT",
+     "FK"
+    ],
+    [
+     "StartDate",
+     "DATE",
+     ""
+    ],
+    [
+     "EndDate",
+     "DATE",
+     ""
+    ],
+    [
+     "Reason",
+     "NVARCHAR(200) NULL",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Bookings",
+   "col": 0,
+   "row": 2,
+   "fields": [
+    [
+     "BookingId",
+     "INT",
+     "PK"
+    ],
+    [
+     "ScheduleId",
+     "INT",
+     "FK"
+    ],
+    [
+     "MemberId",
+     "INT",
+     "FK"
+    ],
+    [
+     "BookedAt",
+     "DATETIME2(0)",
+     ""
+    ],
+    [
+     "Status",
+     "VARCHAR(10)",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Schedule",
+   "col": 1,
+   "row": 2,
+   "fields": [
+    [
+     "ScheduleId",
+     "INT",
+     "PK"
+    ],
+    [
+     "ActivityId",
+     "INT",
+     "FK"
+    ],
+    [
+     "TrainerId",
+     "INT",
+     "FK"
+    ],
+    [
+     "HallId",
+     "INT",
+     "FK"
+    ],
+    [
+     "StartTime",
+     "DATETIME2(0)",
+     ""
+    ],
+    [
+     "DurationMin",
+     "INT",
+     ""
+    ],
+    [
+     "MaxParticipants",
+     "INT",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Activities",
+   "col": 2,
+   "row": 2,
+   "fields": [
+    [
+     "ActivityId",
+     "INT",
+     "PK"
+    ],
+    [
+     "Name",
+     "NVARCHAR(60)",
+     "UQ"
+    ],
+    [
+     "Level",
+     "VARCHAR(12)",
+     ""
+    ],
+    [
+     "Description",
+     "NVARCHAR(300) NULL",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Trainers",
+   "col": 0,
+   "row": 3,
+   "fields": [
+    [
+     "TrainerId",
+     "INT",
+     "PK"
+    ],
+    [
+     "LastName",
+     "NVARCHAR(50)",
+     ""
+    ],
+    [
+     "FirstName",
+     "NVARCHAR(50)",
+     ""
+    ],
+    [
+     "MiddleName",
+     "NVARCHAR(50) NULL",
+     ""
+    ],
+    [
+     "Phone",
+     "VARCHAR(13)",
+     "UQ"
+    ],
+    [
+     "Email",
+     "VARCHAR(100) NULL",
+     "UQ"
+    ],
+    [
+     "Specialization",
+     "NVARCHAR(60)",
+     ""
+    ],
+    [
+     "HireDate",
+     "DATE",
+     ""
+    ],
+    [
+     "Salary",
+     "DECIMAL(9,2)",
+     ""
+    ],
+    [
+     "IsActive",
+     "BIT",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Halls",
+   "col": 1,
+   "row": 3,
+   "fields": [
+    [
+     "HallId",
+     "INT",
+     "PK"
+    ],
+    [
+     "Name",
+     "NVARCHAR(60)",
+     "UQ"
+    ],
+    [
+     "Capacity",
+     "INT",
+     ""
+    ],
+    [
+     "AreaSqM",
+     "DECIMAL(7,2)",
+     ""
+    ]
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "one": "Members",
+   "many": "Bookings",
+   "fk": "FK_Bookings_Members",
+   "optional_one": false
+  },
+  {
+   "one": "Schedule",
+   "many": "Bookings",
+   "fk": "FK_Bookings_Schedule",
+   "optional_one": false
+  },
+  {
+   "one": "Memberships",
+   "many": "MembershipFreezes",
+   "fk": "FK_MembershipFreezes_Memberships",
+   "optional_one": false
+  },
+  {
+   "one": "Members",
+   "many": "Memberships",
+   "fk": "FK_Memberships_Members",
+   "optional_one": false
+  },
+  {
+   "one": "MembershipTypes",
+   "many": "Memberships",
+   "fk": "FK_Memberships_MembershipTypes",
+   "optional_one": false
+  },
+  {
+   "one": "Memberships",
+   "many": "Payments",
+   "fk": "FK_Payments_Memberships",
+   "optional_one": false
+  },
+  {
+   "one": "Activities",
+   "many": "Schedule",
+   "fk": "FK_Schedule_Activities",
+   "optional_one": false
+  },
+  {
+   "one": "Halls",
+   "many": "Schedule",
+   "fk": "FK_Schedule_Halls",
+   "optional_one": false
+  },
+  {
+   "one": "Trainers",
+   "many": "Schedule",
+   "fk": "FK_Schedule_Trainers",
+   "optional_one": false
+  }
+ ]
+}

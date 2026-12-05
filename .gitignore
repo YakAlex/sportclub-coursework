@@ -1,0 +1,14 @@
+# Build / IDE
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+# Проміжні файли
+db/er/meta.json
+docs/build/
+docs/~$*
+*.tmp
+logs/
+# Службові нотатки (не частина роботи)
+PROMPT_*.md

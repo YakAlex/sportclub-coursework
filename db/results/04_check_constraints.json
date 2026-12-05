@@ -1,0 +1,571 @@
+[
+    {
+        "batch":  2,
+        "columns":  [
+
+                    ],
+        "rows":  [
+
+                 ],
+        "count":  0,
+        "messages":  [
+                         "Changed database context to \u0027SportClubKR\u0027."
+                     ]
+    },
+    {
+        "batch":  3,
+        "columns":  [
+                        "№",
+                        "Обмеження",
+                        "Перевірка",
+                        "Результат",
+                        "Код",
+                        "Повідомлення SQL Server"
+                    ],
+        "rows":  [
+                     [
+                         "1",
+                         "PK_Halls",
+                         "Повторне значення первинного ключа HallId = 1",
+                         "Відхилено",
+                         "2627",
+                         "Violation of PRIMARY KEY constraint \u0027PK_Halls\u0027. Cannot insert duplicate key in object \u0027dbo.Halls\u0027. The duplicate key value is (1)."
+                     ],
+                     [
+                         "2",
+                         "UQ_Halls_Name",
+                         "Зал з назвою, що вже існує",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Halls_Name\u0027. Cannot insert duplicate key in object \u0027dbo.Halls\u0027. The duplicate key value is (Тренажерний зал)."
+                     ],
+                     [
+                         "3",
+                         "CK_Halls_Capacity",
+                         "Місткість залу 0",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Halls_Capacity\". The conflict occurred in database \"SportClubKR\", table \"dbo.Halls\", column \u0027Capacity\u0027."
+                     ],
+                     [
+                         "4",
+                         "CK_Halls_Area",
+                         "Від\u0027ємна площа залу",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Halls_Area\". The conflict occurred in database \"SportClubKR\", table \"dbo.Halls\", column \u0027AreaSqM\u0027."
+                     ],
+                     [
+                         "5",
+                         "NOT NULL (Halls.Name)",
+                         "Зал без назви",
+                         "Відхилено",
+                         "515",
+                         "Cannot insert the value NULL into column \u0027Name\u0027, table \u0027SportClubKR.dbo.Halls\u0027; column does not allow nulls. INSERT fails."
+                     ],
+                     [
+                         "6",
+                         "UQ_Trainers_Phone",
+                         "Тренер з телефоном, що вже є в БД",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Trainers_Phone\u0027. Cannot insert duplicate key in object \u0027dbo.Trainers\u0027. The duplicate key value is (+380635881399)."
+                     ],
+                     [
+                         "7",
+                         "CK_Trainers_Phone",
+                         "Телефон не у форматі +380XXXXXXXXX",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Trainers_Phone\". The conflict occurred in database \"SportClubKR\", table \"dbo.Trainers\", column \u0027Phone\u0027."
+                     ],
+                     [
+                         "8",
+                         "CK_Trainers_Email",
+                         "E-mail без символу @",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Trainers_Email\". The conflict occurred in database \"SportClubKR\", table \"dbo.Trainers\", column \u0027Email\u0027."
+                     ],
+                     [
+                         "9",
+                         "UQ_Trainers_Email",
+                         "Повторний e-mail тренера (фільтрований унікальний індекс)",
+                         "Відхилено",
+                         "2601",
+                         "Cannot insert duplicate key row in object \u0027dbo.Trainers\u0027 with unique index \u0027UQ_Trainers_Email\u0027. The duplicate key value is (a.kovalenko@example.org)."
+                     ],
+                     [
+                         "10",
+                         "CK_Trainers_Salary",
+                         "Зарплата нижче мінімальної (5000)",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Trainers_Salary\". The conflict occurred in database \"SportClubKR\", table \"dbo.Trainers\", column \u0027Salary\u0027."
+                     ],
+                     [
+                         "11",
+                         "CK_Trainers_HireDate",
+                         "Дата прийому до 1990 року",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Trainers_HireDate\". The conflict occurred in database \"SportClubKR\", table \"dbo.Trainers\", column \u0027HireDate\u0027."
+                     ],
+                     [
+                         "12",
+                         "NOT NULL (Members.LastName)",
+                         "Клієнт без прізвища",
+                         "Відхилено",
+                         "515",
+                         "Cannot insert the value NULL into column \u0027LastName\u0027, table \u0027SportClubKR.dbo.Members\u0027; column does not allow nulls. INSERT fails."
+                     ],
+                     [
+                         "13",
+                         "CK_Members_Gender",
+                         "Стать «X»",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Members_Gender\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\", column \u0027Gender\u0027."
+                     ],
+                     [
+                         "14",
+                         "CK_Members_Age",
+                         "Клієнтові 10 років на дату реєстрації",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Members_Age\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\"."
+                     ],
+                     [
+                         "15",
+                         "CK_Members_BirthDate",
+                         "Дата народження 1900 рік",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Members_BirthDate\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\", column \u0027BirthDate\u0027."
+                     ],
+                     [
+                         "16",
+                         "UQ_Members_Phone",
+                         "Клієнт з телефоном, що вже є в БД",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Members_Phone\u0027. Cannot insert duplicate key in object \u0027dbo.Members\u0027. The duplicate key value is (+380736073927)."
+                     ],
+                     [
+                         "17",
+                         "UQ_Members_Email",
+                         "Повторний e-mail клієнта",
+                         "Відхилено",
+                         "2601",
+                         "Cannot insert duplicate key row in object \u0027dbo.Members\u0027 with unique index \u0027UQ_Members_Email\u0027. The duplicate key value is (d.lukianenko@example.com)."
+                     ],
+                     [
+                         "18",
+                         "CK_Members_Phone",
+                         "Телефон з літерами",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Members_Phone\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\", column \u0027Phone\u0027."
+                     ],
+                     [
+                         "19",
+                         "UQ_MembershipTypes_Name",
+                         "Тип абонемента з наявною назвою",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_MembershipTypes_Name\u0027. Cannot insert duplicate key in object \u0027dbo.MembershipTypes\u0027. The duplicate key value is (Місячний безлімітний)."
+                     ],
+                     [
+                         "20",
+                         "CK_MembershipTypes_Duration",
+                         "Тривалість 0 днів",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_MembershipTypes_Duration\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipTypes\", column \u0027DurationDays\u0027."
+                     ],
+                     [
+                         "21",
+                         "CK_MembershipTypes_Visits",
+                         "Ліміт відвідувань 0",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_MembershipTypes_Visits\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipTypes\", column \u0027VisitsLimit\u0027."
+                     ],
+                     [
+                         "22",
+                         "CK_MembershipTypes_Price",
+                         "Від\u0027ємна ціна",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_MembershipTypes_Price\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipTypes\", column \u0027Price\u0027."
+                     ],
+                     [
+                         "23",
+                         "FK_Memberships_Members",
+                         "Абонемент для неіснуючого клієнта 9999",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Memberships_Members\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\", column \u0027MemberId\u0027."
+                     ],
+                     [
+                         "24",
+                         "FK_Memberships_MembershipTypes",
+                         "Абонемент неіснуючого типу 99",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Memberships_MembershipTypes\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipTypes\", column \u0027TypeId\u0027."
+                     ],
+                     [
+                         "25",
+                         "CK_Memberships_Dates",
+                         "Дата закінчення раніше за дату початку",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Memberships_Dates\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\"."
+                     ],
+                     [
+                         "26",
+                         "CK_Memberships_Status",
+                         "Недопустимий статус «Frozen»",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Memberships_Status\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027Status\u0027."
+                     ],
+                     [
+                         "27",
+                         "CK_Memberships_Price",
+                         "Від\u0027ємна ціна продажу",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Memberships_Price\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027Price\u0027."
+                     ],
+                     [
+                         "28",
+                         "UQ_Memberships_Member_Start",
+                         "Другий абонемент клієнта з тією самою датою початку",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Memberships_Member_Start\u0027. Cannot insert duplicate key in object \u0027dbo.Memberships\u0027. The duplicate key value is (27, 2026-01-04)."
+                     ],
+                     [
+                         "29",
+                         "CK_Payments_Amount",
+                         "Оплата на суму 0",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Payments_Amount\". The conflict occurred in database \"SportClubKR\", table \"dbo.Payments\", column \u0027Amount\u0027."
+                     ],
+                     [
+                         "30",
+                         "CK_Payments_Method",
+                         "Невідомий спосіб оплати «Bitcoin»",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Payments_Method\". The conflict occurred in database \"SportClubKR\", table \"dbo.Payments\", column \u0027Method\u0027."
+                     ],
+                     [
+                         "31",
+                         "FK_Payments_Memberships",
+                         "Оплата неіснуючого абонемента 9999",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Payments_Memberships\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027MembershipId\u0027."
+                     ],
+                     [
+                         "32",
+                         "CK_MembershipFreezes_Dates",
+                         "Заморожування: кінець раніше за початок",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_MembershipFreezes_Dates\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipFreezes\"."
+                     ],
+                     [
+                         "33",
+                         "CK_MembershipFreezes_Length",
+                         "Заморожування на 45 днів",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_MembershipFreezes_Length\". The conflict occurred in database \"SportClubKR\", table \"dbo.MembershipFreezes\"."
+                     ],
+                     [
+                         "34",
+                         "FK_MembershipFreezes_Memberships",
+                         "Заморожування неіснуючого абонемента",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_MembershipFreezes_Memberships\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027MembershipId\u0027."
+                     ],
+                     [
+                         "35",
+                         "UQ_Activities_Name",
+                         "Вид заняття з наявною назвою",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Activities_Name\u0027. Cannot insert duplicate key in object \u0027dbo.Activities\u0027. The duplicate key value is (Хатха-йога)."
+                     ],
+                     [
+                         "36",
+                         "CK_Activities_Level",
+                         "Недопустимий рівень «Expert»",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Activities_Level\". The conflict occurred in database \"SportClubKR\", table \"dbo.Activities\", column \u0027Level\u0027."
+                     ],
+                     [
+                         "37",
+                         "CK_Schedule_Duration",
+                         "Заняття тривалістю 15 хв",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Schedule_Duration\". The conflict occurred in database \"SportClubKR\", table \"dbo.Schedule\", column \u0027DurationMin\u0027."
+                     ],
+                     [
+                         "38",
+                         "CK_Schedule_MaxParticipants",
+                         "Ліміт учасників 0",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Schedule_MaxParticipants\". The conflict occurred in database \"SportClubKR\", table \"dbo.Schedule\", column \u0027MaxParticipants\u0027."
+                     ],
+                     [
+                         "39",
+                         "CK_Schedule_StartTime",
+                         "Заняття о 23:30 (клуб зачинено)",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Schedule_StartTime\". The conflict occurred in database \"SportClubKR\", table \"dbo.Schedule\", column \u0027StartTime\u0027."
+                     ],
+                     [
+                         "40",
+                         "UQ_Schedule_Hall_Time",
+                         "Два заняття в одному залі в той самий час",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Schedule_Hall_Time\u0027. Cannot insert duplicate key in object \u0027dbo.Schedule\u0027. The duplicate key value is (5, 2026-12-07 19:30:00)."
+                     ],
+                     [
+                         "41",
+                         "UQ_Schedule_Trainer_Time",
+                         "Тренер веде два заняття в той самий час",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Schedule_Trainer_Time\u0027. Cannot insert duplicate key in object \u0027dbo.Schedule\u0027. The duplicate key value is (6, 2026-12-07 19:30:00)."
+                     ],
+                     [
+                         "42",
+                         "FK_Schedule_Halls",
+                         "Заняття в неіснуючому залі 99",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Schedule_Halls\". The conflict occurred in database \"SportClubKR\", table \"dbo.Halls\", column \u0027HallId\u0027."
+                     ],
+                     [
+                         "43",
+                         "FK_Schedule_Trainers",
+                         "Заняття з неіснуючим тренером 99",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Schedule_Trainers\". The conflict occurred in database \"SportClubKR\", table \"dbo.Trainers\", column \u0027TrainerId\u0027."
+                     ],
+                     [
+                         "44",
+                         "FK_Schedule_Activities",
+                         "Заняття неіснуючого виду 99",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Schedule_Activities\". The conflict occurred in database \"SportClubKR\", table \"dbo.Activities\", column \u0027ActivityId\u0027."
+                     ],
+                     [
+                         "45",
+                         "CK_Bookings_Status",
+                         "Недопустимий статус бронювання «Maybe»",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the CHECK constraint \"CK_Bookings_Status\". The conflict occurred in database \"SportClubKR\", table \"dbo.Bookings\", column \u0027Status\u0027."
+                     ],
+                     [
+                         "46",
+                         "UQ_Bookings_Schedule_Member",
+                         "Повторний запис клієнта на те саме заняття",
+                         "Відхилено",
+                         "2627",
+                         "Violation of UNIQUE KEY constraint \u0027UQ_Bookings_Schedule_Member\u0027. Cannot insert duplicate key in object \u0027dbo.Bookings\u0027. The duplicate key value is (1, 44)."
+                     ],
+                     [
+                         "47",
+                         "FK_Bookings_Schedule",
+                         "Запис на неіснуюче заняття",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Bookings_Schedule\". The conflict occurred in database \"SportClubKR\", table \"dbo.Schedule\", column \u0027ScheduleId\u0027."
+                     ],
+                     [
+                         "48",
+                         "FK_Bookings_Members",
+                         "Запис неіснуючого клієнта",
+                         "Відхилено",
+                         "547",
+                         "The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Bookings_Members\". The conflict occurred in database \"SportClubKR\", table \"dbo.Members\", column \u0027MemberId\u0027."
+                     ],
+                     [
+                         "49",
+                         "FK_Schedule_Halls (DELETE)",
+                         "Видалення залу, у якому є заняття",
+                         "Відхилено",
+                         "547",
+                         "The DELETE statement conflicted with the REFERENCE constraint \"FK_Schedule_Halls\". The conflict occurred in database \"SportClubKR\", table \"dbo.Schedule\", column \u0027HallId\u0027."
+                     ],
+                     [
+                         "50",
+                         "FK_Memberships_Members (DELETE)",
+                         "Видалення клієнта, що має абонементи",
+                         "Відхилено",
+                         "547",
+                         "The DELETE statement conflicted with the REFERENCE constraint \"FK_Memberships_Members\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027MemberId\u0027."
+                     ],
+                     [
+                         "51",
+                         "FK_Memberships_MembershipTypes (DELETE)",
+                         "Видалення типу абонемента, який продавався",
+                         "Відхилено",
+                         "547",
+                         "The DELETE statement conflicted with the REFERENCE constraint \"FK_Memberships_MembershipTypes\". The conflict occurred in database \"SportClubKR\", table \"dbo.Memberships\", column \u0027TypeId\u0027."
+                     ],
+                     [
+                         "52",
+                         "FK_Payments_Memberships (DELETE)",
+                         "Видалення оплаченого абонемента",
+                         "Відхилено",
+                         "547",
+                         "The DELETE statement conflicted with the REFERENCE constraint \"FK_Payments_Memberships\". The conflict occurred in database \"SportClubKR\", table \"dbo.Payments\", column \u0027MembershipId\u0027."
+                     ],
+                     [
+                         "53",
+                         "TR_Schedule_Validate (50001)",
+                         "Ліміт учасників більший за місткість залу",
+                         "Відхилено",
+                         "50001",
+                         "Ліміт учасників заняття перевищує місткість залу."
+                     ],
+                     [
+                         "54",
+                         "TR_Schedule_Validate (50002)",
+                         "Заняття в залі перетинається з іншим (зсув на 30 хв)",
+                         "Відхилено",
+                         "50002",
+                         "Зал у цей час зайнятий іншим заняттям."
+                     ],
+                     [
+                         "55",
+                         "TR_Schedule_Validate (50003)",
+                         "Тренер має заняття, що перетинається (зсув на 20 хв)",
+                         "Відхилено",
+                         "50003",
+                         "Тренер у цей час веде інше заняття."
+                     ],
+                     [
+                         "56",
+                         "TR_Schedule_Validate (50004)",
+                         "Зменшення ліміту нижче кількості записаних (6)",
+                         "Відхилено",
+                         "50004",
+                         "Ліміт учасників не може бути меншим за кількість уже записаних клієнтів."
+                     ],
+                     [
+                         "57",
+                         "TR_Bookings_Validate (50011)",
+                         "Запис на повністю заповнене заняття №127",
+                         "Відхилено",
+                         "50011",
+                         "На заняття немає вільних місць."
+                     ],
+                     [
+                         "58",
+                         "TR_Bookings_Validate (50012)",
+                         "Запис клієнта без абонемента",
+                         "Відхилено",
+                         "50012",
+                         "Клієнт не має чинного абонемента на дату заняття (абонемент відсутній, скасований, прострочений або заморожений)."
+                     ],
+                     [
+                         "59",
+                         "TR_Bookings_Validate (50012)",
+                         "Запис клієнта із замороженим абонементом",
+                         "Відхилено",
+                         "50012",
+                         "Клієнт не має чинного абонемента на дату заняття (абонемент відсутній, скасований, прострочений або заморожений)."
+                     ],
+                     [
+                         "60",
+                         "TR_Bookings_Validate (50013)",
+                         "Запис понад ліміт відвідувань (12) абонемента",
+                         "Відхилено",
+                         "50013",
+                         "Вичерпано ліміт відвідувань за абонементом."
+                     ],
+                     [
+                         "61",
+                         "TR_MembershipFreezes_Validate (50021)",
+                         "Заморожування поза терміном дії абонемента",
+                         "Відхилено",
+                         "50021",
+                         "Період заморожування має бути в межах дії абонемента."
+                     ],
+                     [
+                         "62",
+                         "TR_MembershipFreezes_Validate (50022)",
+                         "Заморожування перетинається з наявним",
+                         "Відхилено",
+                         "50022",
+                         "Періоди заморожування абонемента перетинаються."
+                     ],
+                     [
+                         "63",
+                         "TR_MembershipFreezes_Validate (50023)",
+                         "Сумарне заморожування понад 30 днів (7 + 28)",
+                         "Відхилено",
+                         "50023",
+                         "Сумарний термін заморожування абонемента перевищує 30 днів."
+                     ],
+                     [
+                         "64",
+                         "TR_MembershipFreezes_Validate (50024)",
+                         "Заморожування скасованого абонемента",
+                         "Відхилено",
+                         "50024",
+                         "Скасований абонемент заморозити не можна."
+                     ],
+                     [
+                         "65",
+                         "usp_FreezeMembership (50032)",
+                         "Заморожування на період, коли клієнт записаний на заняття",
+                         "Відхилено",
+                         "50032",
+                         "На період заморожування в клієнта є записи на заняття — спершу скасуйте їх."
+                     ]
+                 ],
+        "count":  65,
+        "messages":  [
+
+                     ]
+    },
+    {
+        "batch":  3,
+        "columns":  [
+                        "Усього перевірок",
+                        "Відхилено",
+                        "Не спрацювало"
+                    ],
+        "rows":  [
+                     [
+                         "65",
+                         "65",
+                         "0"
+                     ]
+                 ],
+        "count":  1,
+        "messages":  [
+
+                     ]
+    }
+]
