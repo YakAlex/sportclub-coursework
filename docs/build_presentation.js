@@ -23,6 +23,7 @@ const pres = new pptxgen();
 pres.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
 pres.author = 'Якименко Олександр Олегович';
 pres.title = 'Курсова робота «Спортивний клуб»';
+pres.subject = 'Інформаційна система обліку клієнтів, абонементів і занять спортивного клубу';
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const T = THEME.colors;
 const C = { text1: T.dk1, text2: T.dk2, background1: T.lt1, background2: T.lt2,
@@ -84,7 +85,7 @@ text(s, [
   { text: 'Керівник: ', options: { color: 'CADCFC' } }, { text: 'ст. викладач кафедри ТЦР Гордієнко К. О.', options: { color: C.background1 } },
 ], { x: 0.8, y: 5.2, w: 8.6, h: 0.9, fontSize: 16, paraSpaceAfter: 6 });
 text(s, 'Київ – 2026', { x: 0.8, y: 6.6, w: 4, h: 0.4, fontSize: 14, color: 'CADCFC' });
-[['10', 'таблиць у 3НФ'], ['3', 'тригери бізнес-правил'], ['10', 'аналітичних запитів'], ['58', 'автотестів пройдено']].forEach(([n, l], i) => {
+[['10', 'таблиць у 3НФ'], ['3', 'тригери бізнес-правил'], ['10', 'аналітичних запитів'], ['62', 'автотестів пройдено']].forEach(([n, l], i) => {
   const y = 1.0 + i * 1.35;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 10.0, y, w: 2.6, h: 1.1, rectRadius: 0.12, fill: { color: '2B4A73' }, line: { type: 'none' }, objectName: 'stat' });
   text(s, n, { x: 10.2, y: y + 0.12, w: 2.3, h: 0.55, fontSize: 30, bold: true, color: C.accent1 });
@@ -120,7 +121,7 @@ text(s, [{ text: 'Мета: ', options: { bold: true, color: C.accent1 } },
  ['Концептуальна модель', 'ER-діаграма в нотації «воронячої лапки»'],
  ['Логічна і фізична модель', 'реляційна схема в 3НФ, MS SQL Server 2022, тригери'],
  ['Інформаційна система', 'C# / WinForms / EF Core: CRUD, пошук, валідація'],
- ['Запити й тести', '10 аналітичних запитів, 58 автоматичних тестів']].forEach(([h, d], i) => {
+ ['Запити й тести', '10 аналітичних запитів, 62 автоматичних тестів']].forEach(([h, d], i) => {
   const col = i % 2, row = Math.floor(i / 2);
   const x = 0.6 + col * 6.2, y = 3.15 + row * 1.2;
   circle(s, x, y + 0.1, 0.7, i + 1);
@@ -277,7 +278,7 @@ s.addTable([
   ['Мова й платформа', 'C# / .NET 10', 'статична типізація, nullable-аналіз, швидкий запуск'],
   ['Інтерфейс', 'Windows Forms', 'таблиці й форми «з коробки», робота на рецепції без сервера'],
   ['ORM', 'Entity Framework Core 10', 'LINQ → SQL, ToQueryString() для показу SQL, database-first'],
-  ['Тести', 'xUnit', '58 інтеграційних тестів на окремій БД SportClubKR_Test'],
+  ['Тести', 'xUnit', '62 інтеграційних тестів на окремій БД SportClubKR_Test'],
   ['Версії', 'Git', 'історія змін; скрипти БД і код в одному репозиторії'],
 ], { x: 0.6, y: 1.5, w: 12.1, colW: [2.4, 3.3, 6.4], fontSize: 15, color: C.text1, rowH: 0.62, valign: 'middle',
   border: { type: 'solid', pt: 0.75, color: 'C9D3E0' }, fill: { color: C.background1 }, margin: [0.05, 0.12, 0.05, 0.12] });
@@ -344,7 +345,7 @@ text(s, 'Рядки — місяці, стовпці — типи абонеме
 pres.addSection({ title: 'Результати' });
 s = slide('Результати');
 s.addText('Тестування', { placeholder: 'title' });
-[['58 / 58', 'автотестів xUnit пройдено', C.accent2], ['65 / 65', 'спроб порушити обмеження відхилено СУБД', C.accent2], ['8', 'запитів звірено з незалежним SQL', C.accent1]].forEach(([n, l, color], i) => {
+[['62 / 62', 'автотестів xUnit пройдено', C.accent2], ['65 / 65', 'спроб порушити обмеження відхилено СУБД', C.accent2], ['8', 'запитів звірено з незалежним SQL', C.accent1]].forEach(([n, l, color], i) => {
   const x = 0.6 + i * 4.1;
   card(s, x, 1.5, 3.9, 1.9);
   text(s, n, { x: x + 0.3, y: 1.65, w: 3.3, h: 0.95, fontSize: 44, bold: true, color });
@@ -360,7 +361,7 @@ text(s, 'кожна некоректна операція — у власній 
 s = slide('Результати');
 s.addText('Висновки та розвиток', { placeholder: 'title' });
 text(s, 'Зроблено', { x: 0.6, y: 1.5, w: 6, h: 0.45, fontSize: 20, bold: true, color: C.accent2 });
-['Стратегія й аналіз: 10 сутностей, бізнес-правила, ролі', 'ER-модель і реляційна схема в 3НФ', 'БД SportClubKR: 10 таблиць, 26 CHECK, 3 тригери, процедура, 3 view', 'ІС на C# / WinForms / EF Core: CRUD, пошук, 3 рівні валідації', '10 аналітичних запитів з показом SQL; 58 тестів'].forEach((t, i) => {
+['Стратегія й аналіз: 10 сутностей, бізнес-правила, ролі', 'ER-модель і реляційна схема в 3НФ', 'БД SportClubKR: 10 таблиць, 26 CHECK, 3 тригери, процедура, 3 view', 'ІС на C# / WinForms / EF Core: CRUD, пошук, 3 рівні валідації', '10 аналітичних запитів з показом SQL; 62 тести'].forEach((t, i) => {
   const y = 2.1 + i * 0.9;
   circle(s, 0.6, y + 0.05, 0.5, '✓', C.accent2, 14);
   text(s, t, { x: 1.3, y, w: 5.3, h: 0.7, fontSize: 15, valign: 'middle' });

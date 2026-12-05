@@ -5,7 +5,7 @@ SELECT [m1].[LastName], [m1].[FirstName], [m1].[Phone], [m1].[Email], [m2].[Name
     SELECT COUNT(*)
     FROM [Bookings] AS [b]
     INNER JOIN [Schedule] AS [s] ON [b].[ScheduleId] = [s].[ScheduleId]
-    WHERE [b].[MemberId] = [m].[MemberId] AND [b].[Status] = 'Attended' AND CAST([s].[StartTime] AS date) >= [m].[StartDate] AND CAST([s].[StartTime] AS date) <= [m].[EndDate]) AS [Visits], CASE
+    WHERE [b].[MemberId] = [m].[MemberId] AND [b].[Status] <> 'Cancelled' AND CAST([s].[StartTime] AS date) >= [m].[StartDate] AND CAST([s].[StartTime] AS date) <= [m].[EndDate]) AS [Visits], CASE
     WHEN EXISTS (
         SELECT 1
         FROM [Memberships] AS [m3]
