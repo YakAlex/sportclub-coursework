@@ -51,16 +51,16 @@ public sealed class ScheduleService(SportClubDb db, IClock clock) : ServiceBase(
         return ctx.Bookings.Count(b => b.ScheduleId == scheduleId && b.Status != BookingStatus.Cancelled);
     }
 
-    /// <summary>Майбутні заняття з вільними місцями — для форми бронювання.</summary>
+    /// <summary>Майбутні заняття — для форми бронювання (заповнені позначено, запис на них відхилить сервіс).</summary>
     public List<LookupItem> LookupUpcoming(int days = 31, int? includeId = null)
     {
         using var ctx = Db.Create();
         var now = Clock.Now; var to = now.AddDays(days);
         return ctx.ScheduleDetails.AsNoTracking()
-            .Where(s => (s.StartTime >= now && s.StartTime < to && s.FreePlaces > 0) || s.ScheduleId == includeId)
+            .Where(s => (s.StartTime > now && s.StartTime < to) || s.ScheduleId == includeId)
             .OrderBy(s => s.StartTime).ToList()
             .Select(s => new LookupItem(s.ScheduleId,
-                $"{Labels.DayShort(s.StartTime.DayOfWeek)} {s.StartTime:dd.MM HH:mm} {s.Activity} — {s.Trainer}, {s.Hall} (вільно {s.FreePlaces} з {s.MaxParticipants})"))
+                $"{Labels.DayShort(s.StartTime.DayOfWeek)} {s.StartTime:dd.MM HH:mm} {s.Activity} — {s.Trainer}, {s.Hall} " + (s.FreePlaces > 0 ? $"(вільно {s.FreePlaces} з {s.MaxParticipants})" : "(місць немає)")))
             .ToList();
     }
 

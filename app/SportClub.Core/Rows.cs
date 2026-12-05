@@ -27,7 +27,7 @@ public sealed record MemberRow(
     [property: DisplayName("Стать")] string Gender,
     [property: DisplayName("Телефон")] string Phone,
     [property: DisplayName("E-mail")] string? Email,
-    [property: DisplayName("Зареєстрований")] DateOnly RegistrationDate,
+    [property: DisplayName("Дата реєстрації")] DateOnly RegistrationDate,
     [property: DisplayName("Чинний абонемент")] string ActiveMembership,
     [property: DisplayName("Борг, грн")] decimal Debt);
 

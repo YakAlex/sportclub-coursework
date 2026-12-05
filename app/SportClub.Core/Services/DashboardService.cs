@@ -87,7 +87,7 @@ public sealed class SportClubServices(SportClubDb db, IClock clock)
         {
             using var ctx = Db.Create();
             if (!ctx.Database.CanConnect())
-                return "Не вдалося підключитися до БД SportClubKR. Перевірте, що SQL Server запущено і БД створено скриптом db\reset_db.cmd.";
+                return "Не вдалося підключитися до БД SportClubKR. Перевірте, що SQL Server запущено і БД створено скриптом db\\reset_db.cmd.";
             _ = ctx.Halls.Any();   // перевірка, що схему створено
             return null;
         }
